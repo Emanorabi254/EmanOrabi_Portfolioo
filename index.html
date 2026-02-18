@@ -1,0 +1,358 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Eman Orabi Portfolio</title>
+
+<style>
+:root {
+  --bg: linear-gradient(180deg,#101828,#0b1020);
+  --card: #11172a;
+  --accent: #60a5fa;
+  --accent-2: #a78bfa;
+  --text: #e5e7eb;
+  --muted: #9ca3af;
+  --highlight: #93c5fd;
+  /* توحيد المسافات */
+  --section-padding: 3rem 8vw;
+  --card-padding: 1.5rem;
+  --base-margin: 2rem;
+  --img-height: 220px; /* توحيد مقاس صور البروجكت والاتشيفمنت */
+}
+
+*{margin:0;padding:0;box-sizing:border-box;}
+body{font-family:"Inter",sans-serif;background:var(--bg);color:var(--text);max-width:1400px;margin:0 auto;}
+section{padding: var(--section-padding);}
+h1,h2,h3,h4{margin-bottom:1rem;}
+h1{font-size:clamp(2.5rem,5vw,3rem);}
+h2{font-size:2.2rem; margin-bottom: var(--base-margin);}
+p{color:var(--muted);line-height:2.5;}
+a{color:var(--accent);text-decoration:none;}
+a:hover{color:var(--accent-2);transition:0.3s;}
+
+/* NAVIGATION */
+nav{position:fixed;top:0;width:100%;max-width:1400px;display:flex;justify-content:space-between;align-items:center;background:rgba(11,16,32,0.7);padding:1rem 8vw;z-index:100;backdrop-filter:blur(10px);left:50%;transform:translateX(-50%);}
+nav .logo{font-size:1.5rem;font-weight:bold;color:var(--accent);}
+nav .nav-links{display:flex;gap:2rem;align-items:center;}
+nav .nav-links a{color:var(--text);font-weight:500;transition:color 0.3s;}
+nav .nav-links a:hover{color:var(--accent);}
+.hamburger{display:none;flex-direction:column;gap:5px;cursor:pointer;z-index:102;position:relative;}
+.hamburger div{width:25px;height:3px;background:var(--text);transition:all 0.3s;}
+
+@media(max-width:900px){
+  .hamburger{display:flex;}
+  nav .nav-links{
+    display:flex;
+    flex-direction:column;
+    background:rgba(17, 23, 42, 0.85);
+    backdrop-filter:blur(10px);
+    position:fixed;
+    top:0;
+    right:-300px;
+    padding:3rem 2rem;
+    width:250px;
+    height:100vh;
+    box-shadow:-5px 0 25px rgba(0,0,0,0.7);
+    transition:right 0.4s ease;
+    z-index:101;
+    gap:1.5rem;
+    justify-content:flex-start;
+    padding-top:80px;
+  }
+  nav.active .nav-links{right:0;}
+}
+
+/* HERO */
+.hero{display:flex;align-items:center;justify-content:space-between;min-height:80vh;margin-top:80px;gap:3rem;}
+.hero-text{max-width:55%;flex:1;}
+.hero-text span{display:block;color:var(--accent);animation:fadeInDown 1s ease;}
+.hero-text h1{
+  background:linear-gradient(135deg, #60a5fa, #a78bfa, #ec4899);
+  -webkit-background-clip:text;
+  -webkit-text-fill-color:transparent;
+  background-clip:text;
+  background-size:200% 200%;
+  overflow:hidden;
+  white-space:nowrap;
+  display:inline-block;
+  width:0;
+  animation:typing 3s steps(11) infinite, gradientShift 4s ease infinite;
+}
+.hero-text p{animation:fadeIn 1.5s ease;}
+.hero-text button{margin-top: var(--base-margin);padding:0.5rem 1.2rem;border:none;border-radius:6px;background:var(--accent);color:#fff;cursor:pointer;transition:0.3s;animation:fadeIn 1.8s ease;}
+.hero-text button:hover{background:var(--accent-2);}
+.hero-img{flex:1;display:flex;justify-content:flex-end;align-items:center;}
+.hero-img img{max-width:100%;width:350px;border-radius:50%;opacity:0.95;animation:fadeInRight 1.5s ease;box-shadow:0 10px 40px rgba(96,165,250,0.3); aspect-ratio: 1/1; object-fit: cover;}
+
+@keyframes fadeInDown{from{opacity:0;transform:translateY(-30px);}to{opacity:1;transform:translateY(0);}}
+@keyframes fadeIn{from{opacity:0;}to{opacity:1;}}
+@keyframes fadeInRight{from{opacity:0;transform:translateX(30px);}to{opacity:0.95;transform:translateX(0);}}
+@keyframes gradientShift{0%{background-position:0% 50%;}50%{background-position:100% 50%;}100%{background-position:0% 50%;}}
+@keyframes typing{0%{width:0;}40%{width:100%;}60%{width:100%;}100%{width:0;}}
+
+/* CARDS & IMAGE UNIFICATION */
+.card{background:var(--card);border-radius:16px;padding:var(--card-padding);box-shadow:0 15px 30px rgba(0,0,0,.35);transition:transform .3s ease;margin-bottom:var(--base-margin); height: 100%; display: flex; flex-direction: column;}
+.card:hover{transform:translateY(-5px);box-shadow:0 25px 50px rgba(0,0,0,.45);}
+.card h3{color:var(--highlight);margin-bottom:0.5rem;}
+.card img {
+    width: 100%;
+    height: var(--img-height);
+    object-fit: cover;
+    border-radius: 10px;
+    margin-bottom: 1rem;
+}
+button.view-btn{padding:0.4rem 0.8rem;border:none;border-radius:6px;background:var(--accent);color:#fff;font-size:.85rem;cursor:pointer; width: fit-content; display: block;}
+button.view-btn:hover{background:var(--accent-2);}
+
+/* GRIDS */
+.grid-2{display:grid;grid-template-columns:repeat(2,1fr);gap:2rem;}
+.grid-3{display:grid;grid-template-columns:repeat(3,1fr);gap:2rem;}
+@media(max-width:900px){.grid-2,.grid-3{grid-template-columns:1fr;}}
+
+/* SKILLS */
+.skill-category{margin-bottom:1.5rem;}
+.skill-category h3{color:var(--highlight);margin-bottom:0.8rem;}
+.skill-badge{display:inline-block;background:rgba(96,165,250,.15);color:var(--accent);padding:.4rem .9rem;margin:.3rem;border-radius:20px;font-size:.85rem;transition:0.3s;}
+.skill-badge:hover{background:var(--accent);color:#fff;}
+
+/* TIMELINE */
+.timeline-horizontal{display:flex;justify-content:space-between;align-items:flex-start;margin-top: var(--base-margin);flex-wrap:wrap;position:relative;}
+.timeline-item-horizontal{background:var(--card);padding:1rem;border-radius:12px;min-width:200px;flex-grow:1;margin:1rem;position:relative;}
+.timeline-item-horizontal::before{content:'';position:absolute;top:10px;left:-10px;width:10px;height:10px;background:var(--accent);border-radius:50%;}
+.timeline-line{position:absolute;top:15px;left:0;width:100%;height:4px;background:var(--accent);z-index:-1;}
+@media(max-width:900px){
+  .timeline-horizontal{flex-direction:column;}
+  .timeline-item-horizontal::before{left:-5px;top:0;}
+  .timeline-line{display:none;}
+}
+
+/* CONTACT */
+.contact-container {max-width: 800px;margin: 0 auto;text-align: center;}
+.contact-description {font-size: 1.1rem;margin-bottom: 3rem;text-align: center;}
+.social-icons-wrapper h3 {font-size: 1.5rem;color: var(--highlight);margin-bottom: 2rem;}
+.icons-grid {display: flex;justify-content: center;gap: 2.5rem;margin-bottom: 4rem;flex-wrap: wrap;}
+.icon-link {font-size: 3.5rem;color: var(--text);transition: all 0.4s cubic-bezier(0.175, 0.885, 0.32, 1.275);display: inline-block;}
+.icon-link:hover { transform: translateY(-10px); }
+.icon-link[title="Email"]:hover { color: #ea4335; }
+.icon-link[title="LinkedIn"]:hover { color: #0077b5; }
+.icon-link[title="GitHub"]:hover { color: #fafafa; }
+.icon-link[title="WhatsApp"]:hover { color: #25d366; }
+.availability-status {margin-top: 1.5rem;font-style: italic;color: white;text-align: center;}
+footer{text-align:center;padding:1rem 0;color:white;font-size:1.2rem;}
+
+</style>
+</head>
+<body>
+
+<nav id="mainNav">
+  <div class="logo">EO</div>
+  <div class="hamburger" id="hamburgerBtn"><div></div><div></div><div></div></div>
+  <div class="nav-links" id="navLinks">
+    <a href="#home">Home</a><a href="#about">About</a><a href="#education">Education</a><a href="#skills">Skills</a><a href="#services">Services</a><a href="#projects">Projects</a><a href="#achievements">Achievements</a><a href="#contact">Contact</a>
+  </div>
+</nav>
+
+<section id="home" class="hero">
+  <div class="hero-text">
+    <span>Data Scientist & AI Engineer</span>
+    <h1>Eman Orabi</h1>
+    <p>Turning data into intelligent solutions. Delivering scalable ML systems with engineering precision and human-focused design.</p>
+    <button onclick="downloadCV()">Download CV</button>
+  </div>
+  <div class="hero-img"><img src="hero-silhouette.jpeg" alt="Eman Orabi"></div>
+</section>
+
+<section id="about">
+  <h2>About Me</h2>
+  <div>
+    <p>My journey in AI started with a question: <em>How can we build technology that actually changes lives?</em></p>
+    <p>At Benha University, I developed a<strong> Smart Wheelchair System </strong>that won <strong>2nd place in the graduation marathon</strong>, teaching me that the best AI solves real problems, not just theoretical ones.</p>
+    <p><strong>As a Computer Engineer, I help businesses turn their data into smart decisions. I specialize in building powerful, fast Machine Learning systems designed to be user-friendly and scalable, no matter how much the workload grows. My approach combines engineering precision with the intelligence of Data Science.</strong></p>
+    <p>From <strong>ranking 1st at Technovate'24</strong> to building <strong>end-to-end weather prediction systems, fraud detection models, and Arabic sentiment analyzers</strong>, I focus on complete AI solutions: <strong>from data to deployment, creating interactive dashboards and production-ready pipelines.</strong></p>
+    <p>Currently advancing through Microsoft's DEPI program and NTI's HiReReady AI track, I bring competitive problem-solving skills to every project. Because AI is only as good as its impact.</p>
+  </div>
+</section>
+
+<section id="education">
+  <h2>Education & Training</h2>
+  <div class="grid-2">
+    <div style="text-align:center;">
+      <h3>Benha University</h3>
+      <p>B.Sc. Computer & Communication Engineering</p>
+      <p>Graduation Project: Smart Wheelchair System – 2nd Place University Marathon</p>
+    </div>
+    <div style="text-align:center;">
+      <img src="graduation-check.png" alt="Project Check" style="width:20%;border-radius:50px; min-width: 80px;">
+    </div>
+  </div>
+  <div class="timeline-horizontal">
+    <div class="timeline-line"></div>
+    <div class="timeline-item-horizontal">
+      <h4>Huawei AI Scholarship</h4>
+      <p>AI fundamentals & practical Python applications.</p>
+    </div>
+    <div class="timeline-item-horizontal">
+      <h4>Technovate</h4>
+      <p>Participant & Ambassador, ranked 1st overall, awarded in Robotics & Web Track.</p>
+    </div>
+    <div class="timeline-item-horizontal">
+      <h4>NTI HiReReady AI Program</h4>
+      <p>Intensive AI & ML training including Deep Learning, CV, NLP.</p>
+    </div>
+    <div class="timeline-item-horizontal">
+      <h4>Microsoft/DEPI</h4>
+      <p>Hands-on ML projects, Python programming, statistics, and pipelines for real-world applications.</p>
+    </div>
+  </div>
+</section>
+
+<section id="skills">
+  <h2>Skills</h2>
+  <div class="skill-category">
+    <h3>Programming</h3>
+    <span class="skill-badge">Python</span><span class="skill-badge">SQL</span><span class="skill-badge">C</span><span class="skill-badge">C++</span>
+  </div>
+  <div class="skill-category">
+    <h3>AI & Machine Learning</h3>
+    <span class="skill-badge">ML</span><span class="skill-badge">Deep Learning</span><span class="skill-badge">Computer Vision</span><span class="skill-badge">NLP</span>
+  </div>
+  <div class="skill-category">
+    <h3>Tools & Frameworks</h3>
+    <span class="skill-badge">Pandas</span><span class="skill-badge">NumPy</span><span class="skill-badge">Scikit-learn</span><span class="skill-badge">TensorFlow</span><span class="skill-badge">OpenCV</span><span class="skill-badge">Dash</span><span class="skill-badge">Streamlit</span><span class="skill-badge">Git & GitHub</span><span class="skill-badge">PostgreSQL</span>
+  </div>
+</section>
+
+<section id="services">
+  <h2>Offered Services</h2>
+  <div class="grid-2">
+    <div class="card"><h3>Machine Learning Solutions</h3><p>Custom ML models for classification, regression, and prediction. End-to-end pipeline from preprocessing to deployment.</p></div>
+    <div class="card"><h3>Computer Vision Applications</h3><p>Image classification, object detection, real-time vision systems with CNNs & TensorFlow/OpenCV.</p></div>
+    <div class="card"><h3>NLP & Text Analytics</h3><p>Sentiment analysis, text classification, NLP solutions for Arabic & English text.</p></div>
+    <div class="card"><h3>Data Analysis & Visualization</h3><p>EDA, dashboards via Dash & Streamlit, actionable insights using Pandas, Plotly, Seaborn.</p></div>
+    <div class="card"><h3>Web App Development for AI/ML</h3><p>Interactive apps & dashboards to deploy ML models with user-friendly interfaces.</p></div>
+    <div class="card"><h3>Model Deployment & Optimization</h3><p>Deploy production-ready ML models with optimization, monitoring, and scalable architecture.</p></div>
+  </div>
+</section>
+
+<section id="projects">
+  <h2>Projects</h2>
+  <div id="projectsGrid" class="grid-3"></div>
+</section>
+
+<section id="achievements">
+  <h2>Achievements & Certifications</h2>
+  <div class="grid-2">
+    <div class="card">
+      <div style="display:flex;align-items:center;gap:1.5rem;margin-bottom:1rem;">
+        <img src="https://cdn.brandfetch.io/idou89mSUh/theme/light/logo.svg?c=1dxbfHSJFAPEGdCLU4o5B" alt="DataCamp Logo" style="width:80px; height:auto;">      
+        <h3 style="margin:0;">DataCamp</h3>
+      </div>
+      <ul style="list-style:none;padding:0;">
+        <li><a href="https://www.datacamp.com/completed/statement-of-accomplishment/course/59b4bd47ff4591617884328537d1d457f6885f8e" target="_blank">→ Intro to NumPy</a></li>
+        <li><a href="https://www.datacamp.com/completed/statement-of-accomplishment/course/cba72bd8aa8caf5c48dba5f25a97e3af08561bb2" target="_blank">→ Intro to SQL</a></li>
+        <li><a href="https://www.datacamp.com/completed/statement-of-accomplishment/course/a95d1b92d5a2bdd7b366e420e4162bb23cea909d" target="_blank">→ Intermediate SQL</a></li>
+      </ul>
+    </div>
+    <div class="card">
+      <div style="display:flex;align-items:center;gap:1rem;margin-bottom:1rem;">
+        <img src="https://www.svgrepo.com/show/349422/kaggle.svg" alt="Kaggle Logo" style="width:50px;height:50px;">
+        <h3 style="margin:0;">Kaggle</h3>
+      </div>
+      <ul style="list-style:none;padding:0;">
+        <li><a href="https://www.kaggle.com/learn/certification/emanorabi/pandas" target="_blank">→ Pandas</a></li>
+        <li><a href="https://www.kaggle.com/learn/certification/emanorabi/python" target="_blank">→ Python</a></li>
+        <li><a href="https://www.kaggle.com/learn/certification/emanorabi/data-cleaning" target="_blank">→ Data Cleaning</a></li>
+      </ul>
+    </div>
+    <div class="card">
+      <div style="display:flex;align-items:center;gap:1rem;margin-bottom:1rem;">
+        <img src="https://cdn.worldvectorlogo.com/logos/hackerrank.svg" alt="HackerRank Logo" style="width:50px;height:50px;">
+        <h3 style="margin:0;">HackerRank</h3>
+      </div>
+      <img src="HackrRank_5star.png" alt="HackrRank 5 star">
+    </div>
+    <div class="card">
+      <div style="display:flex;align-items:center;gap:1rem;margin-bottom:1rem;">
+        <span style="font-size:2.5rem;">🎓</span><h3 style="margin:0;">University</h3>
+      </div>
+      <img src="graduation-check.png" alt="Graduation Project">
+      <p style="font-size:0.85rem;margin-top:0.5rem;">Graduation Project: Smart Wheelchair System (2nd Place)</p>
+    </div>
+    <div class="card">
+      <div style="display:flex;align-items:center;gap:1rem;margin-bottom:1rem;">
+        <span style="font-size:2.5rem;">🏆</span><h3 style="margin:0;">Technovate Camp</h3>
+      </div>
+      <ul style="list-style:none;padding:0;">
+        <li><a href="certificates.pdf" target="_blank">→ View All Certificates</a></li>
+      </ul>
+      <p style="font-size:0.85rem;margin-top:0.5rem;">Includes 4 certificates: 1st Place Overall, Robotics, Web, and Participation.</p>
+    </div>
+  </div>
+</section>
+
+<section id="contact">
+  <div class="contact-container">
+    <h2>Let's Build Something Amazing</h2>
+    <p>Ready to transform your data into intelligence? Let's discuss how my unique AI and embedded systems expertise can drive your project forward.</p>
+    <div class="social-icons-wrapper">
+      <h3>Get In Touch</h3>
+      <div class="icons-grid">
+        <a href="mailto:emanorabi254@gmail.com" target="_blank" title="Email" class="icon-link"><i class="fas fa-envelope"></i></a>
+        <a href="https://www.linkedin.com/in/eman-orabi254/" target="_blank" title="LinkedIn" class="icon-link"><i class="fab fa-linkedin-in"></i></a>
+        <a href="https://github.com/Emanorabi254" target="_blank" title="GitHub" class="icon-link"><i class="fab fa-github"></i></a>
+        <a href="https://wa.me/2001159593799" target="_blank" title="WhatsApp" class="icon-link"><i class="fab fa-whatsapp"></i></a>
+      </div>
+    </div>
+  </div>
+</section>
+
+<link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css">
+<footer>Thank You Eman Orabi</footer>
+
+<script>
+const projectsData = [
+  { title: "SkyCast AI", img: "skycast.png", desc: "Random Forest predicting rainfall with 86% accuracy. Dash & Streamlit dashboards.", link: "https://github.com/Emanorabi254/EndToEnd-Weather-ML" },
+  { title: "Image Classification", img: "catsdogs.png", desc: "CNN model classifying cat & dog images using TensorFlow.", link: "https://github.com/Emanorabi254/Cats-and-dog-image-Classification" },
+  { title: "Arabic Sentiment Analysis", img: "arabic-sentiment.png", desc: "Text preprocessing + Multinomial Naive Bayes for Arabic tweets.", link: "https://github.com/Emanorabi254/Arabic-sentiment-twitter-corpus" },
+  { title: "Payment Fraud Detection", img: "fraud.png", desc: "Logistic Regression, Random Forest & XGBoost for fraud detection.", link: "https://github.com/Emanorabi254/Online_Payment_Fraud_Detection" },
+  { title: "Adult Census Dashboard", img: "income.png", desc: "Dash app analyzing socio-economic factors impacting income.", link: "https://github.com/Emanorabi254/Adult-Census-Income-Analysis-Dashboard" },
+  { title: "Food Inspection Analysis", img: "food.png", desc: "EDA on food inspection datasets using Python.", link: "https://github.com/Emanorabi254/Food-Inspection-Analysis" }
+];
+
+function renderProjects() {
+  document.getElementById('projectsGrid').innerHTML = projectsData.map(p => `
+    <div class="card" style="text-align: center;"> 
+      <img src="${p.img}" alt="${p.title}">
+      <h3>${p.title}</h3>
+      <p style="font-size:0.9rem;">${p.desc}</p>
+      <button class="view-btn" style="margin: auto auto 0 auto;" onclick="window.open('${p.link}','_blank')">View on GitHub</button>
+    </div>
+  `).join('');
+}
+
+window.onload = renderProjects;
+
+function downloadCV() {
+  const link = document.createElement('a');
+  link.href = 'Eman Taha Ibrahim Orabi_Resume.pdf';
+  link.download = 'Eman_Orabi_CV.pdf';
+  link.target = '_blank';
+  link.click();
+}
+
+const hamburger = document.getElementById('hamburgerBtn');
+const nav = document.getElementById('mainNav');
+hamburger.onclick = (e) => { e.stopPropagation(); nav.classList.toggle('active'); };
+document.querySelectorAll('#navLinks a').forEach(l => {
+  l.onclick = function(e) {
+    e.preventDefault();
+    document.querySelector(this.getAttribute('href')).scrollIntoView({behavior:'smooth'});
+    nav.classList.remove('active');
+  };
+});
+document.onclick = (e) => { if (!nav.contains(e.target)) nav.classList.remove('active'); };
+</script>
+
+</body>
+</html>
